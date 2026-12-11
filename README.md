@@ -1,31 +1,42 @@
 # Agent Trace Inspector
 
-> Make multi-agent runs inspectable, comparable, and accountable.
+**[Open the live application](https://agent-trace-inspector.vercel.app)**
 
-Agent Trace Inspector is a browser-based observability console for structured agent-execution traces. It turns a run export into a readable timeline of tasks, tool calls, limits, costs, outcomes, and compliance signals—then lets reviewers compare runs against the same evidence set.
+Agent Trace Inspector is a static observability console for reviewing and comparing multi-step agent runs. It converts a structured execution export into a timeline of tasks, tool calls, limits, costs, outcomes, and compliance signals without claiming to know anything absent from the source trace.
 
-## What it answers
+## Review questions it answers
 
 - What did each agent attempt, in what order, and for how long?
-- Which tools, prompts, and task results led to the final outcome?
-- Did the run stay within token, cost, task, and execution limits?
-- Where did an execution fail, cap out, or violate an expected output contract?
-- How does one run compare with another run from the same batch?
+- Which tool calls and task outputs led to the final outcome?
+- Did the run exceed token, cost, task, or execution limits?
+- Where did a task fail, cap out, or violate an expected output contract?
+- How do two runs over the same work compare?
 
-## Core experience
-
-Agent Trace Inspector loads a compatible ARGUS JSON export or its bundled fixture data. It provides execution playback, event-level evidence, per-task results, run-limit checks, cost and latency summaries, compliance indicators, and side-by-side comparison reports.
-
-```text
-ARGUS JSON export → validation adapter → normalized execution trace → review and comparison UI
+```mermaid
+flowchart LR
+  E[ARGUS JSON export] --> V[Validation adapter]
+  V --> N[Normalized trace]
+  N --> T[Timeline and playback]
+  N --> C[Cost, limit, and compliance checks]
+  N --> D[Run comparison]
 ```
 
-## Project layout
+## Features
 
-- `apps/argus-trace/` — Vite + React application.
-- `apps/argus-trace/src/data-sources/` — import adapters for fixtures, Tauri, and squad-observability data.
-- `apps/argus-trace/src/components/` — trace playback, event evidence, and comparison views.
-- `tests/` and `apps/argus-trace/src/**/*.test.ts` — contract and derivation coverage.
+- Import compatible ARGUS JSON or start with bundled fixtures.
+- Replay execution events and inspect task-level evidence.
+- Summarize latency, token/cost accounting, result contracts, and limit checks.
+- Compare runs side by side while preserving the distinction between recorded facts and derived presentation.
+
+## Stack and layout
+
+| Area | Technology | Location |
+| --- | --- | --- |
+| Application | Vite, React, TypeScript | `apps/argus-trace/` |
+| Data adapters | fixture, Tauri, and squad-observability adapters | `apps/argus-trace/src/data-sources/` |
+| UI | playback, evidence, and comparison components | `apps/argus-trace/src/components/` |
+| Validation | tests and contract/derivation checks | `tests/`, app tests |
+| Hosting | Vercel static deployment | `vercel.json` |
 
 ## Run locally
 
@@ -38,18 +49,18 @@ Useful checks:
 
 ```bash
 npm test
-npm run build
 npm run validate
+npm run build
 ```
 
 ## Deployment
 
-Agent Trace Inspector is a static frontend: it has no application backend. Deploy the project root to Vercel using the included `vercel.json`; Vercel runs `npm run build` and publishes `dist/argus-trace`.
+The production site is a Vercel static deployment. `vercel.json` runs `npm ci`, builds with the app’s Vite configuration, publishes `dist/argus-trace`, and includes a single-page-app rewrite. There is deliberately no Render backend: traces are reviewed in the browser and are not uploaded by this deployment.
 
-## Input contract
+## Input and privacy
 
-The importer expects compatible ARGUS run JSON. Invalid or incomplete input is rejected before it reaches the review UI, preserving the distinction between source evidence and derived presentation.
+The importer expects compatible ARGUS run JSON. Invalid or incomplete exports are rejected before entering the review surface. Treat a trace as potentially sensitive operational data: this static deployment has no application server, but sharing an exported trace with another person still shares its contents with that person.
 
-## Positioning
+## Limitations
 
-Agent Trace Inspector is designed for review and audit, not for executing agents. It reports what a trace says happened; it does not infer unrecorded behavior or repair a malformed source run.
+Agent Trace Inspector audits recorded behavior; it does not execute agents, recover missing events, or prove an unrecorded step occurred. Cost and compliance summaries are only as complete as the source export.
