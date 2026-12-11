@@ -1,0 +1,6 @@
+{
+  "files": [],
+  "references": [
+    { "path": "./apps/argus-trace/tsconfig.json" }
+  ]
+}
