@@ -257,7 +257,7 @@ function AppContent() {
   return (
     <div className="app-shell">
       <aside className="sidebar">
-        <div className="brand"><span className="brand-mark"><img src="/argus-mark.png" alt="" aria-hidden="true" /></span><span className="brand-copy"><strong>ARGUS</strong></span></div>
+        <div className="brand"><span className="brand-mark"><img src="/argus-mark.png" alt="" aria-hidden="true" /></span><span className="brand-copy"><strong>Agent Trace</strong><small>Inspector</small></span></div>
         <section className="run-index" aria-labelledby="run-index-title">
           <div className="run-index-head"><strong id="run-index-title">Runs</strong><small>{latestItems.length}</small></div>
           <ol>
