@@ -4,6 +4,8 @@
 
 Agent Trace Inspector is a static observability console for reviewing and comparing multi-step agent runs. It converts a structured execution export into a timeline of tasks, tool calls, limits, costs, outcomes, and compliance signals without claiming to know anything absent from the source trace.
 
+![Run detail view](assets/readme/run-detail.png)
+
 ## Review questions it answers
 
 - What did each agent attempt, in what order, and for how long?
